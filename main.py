@@ -1,8 +1,10 @@
 from constants import *
 import pygame
 
+#Sets screen size
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+#Game loop
 while True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -11,6 +13,7 @@ while True:
     screen.fill((0, 0, 0))
     pygame.display.flip()
 
+#Main function that runs the game
 def main():
     pygame.init()
     print("Starting Asteroids!")
