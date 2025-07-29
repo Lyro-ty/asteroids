@@ -1,7 +1,7 @@
 from constants import *
 import pygame
 import sys
-
+from player import Player
 
 
 
@@ -10,6 +10,7 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock =pygame.time.Clock()
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
 
     while True:
@@ -17,11 +18,16 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+        
+        player.update(dt)
     
-    screen.fill((0, 0, 0))
-    pygame.display.flip()
+        screen.fill("black")
+        player.draw(screen)
+        pygame.display.flip()
     
-    dt = pygame.time.Clock().tick(60) / 1000
+        dt = pygame.time.Clock().tick(60) / 1000
+
+    
 
 
 if __name__ == "__main__":
